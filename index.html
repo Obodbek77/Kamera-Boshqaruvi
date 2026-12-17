@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamera Boshqaruvi - Kuzatuv Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-dot"></div>
+            <span>Kamera Boshqaruvi</span>
+        </div>
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterCameras('all', this)">Barchasi</button>
+            <button class="filter-btn" onclick="filterCameras('ofis', this)">Ofis</button>
+            <button class="filter-btn" onclick="filterCameras('ombor', this)">Ombor</button>
+            <button class="filter-btn" onclick="filterCameras('sex', this)">Ishlab chiqarish</button>
+            <button class="filter-btn" onclick="filterCameras('kirish', this)">Kirish</button>
+        </div>
+        <div class="clock" id="clock">00:00:00</div>
+    </header>
+
+    <div class="main-container">
+        <!-- Kameralar qismi -->
+        <div class="camera-grid" id="cameraGrid">
+            <!-- JS orqali to'ldiriladi -->
+        </div>
+
+        <!-- O'ng panel -->
+        <div class="sidebar">
+            <!-- Ishchilar nazorati -->
+            <div class="panel-box">
+                <div class="panel-title">
+                    <span>Ishchilar nazorati</span>
+                    <small style="color: var(--text-muted)">(Holatni bosing)</small>
+                </div>
+                <div id="workerList"></div>
+            </div>
+
+            <!-- Tezkor xabar yuborish -->
+            <div class="panel-box">
+                <div class="panel-title">Ishchiga xabar yuborish</div>
+                <div class="msg-form">
+                    <select id="msgTarget">
+                        <option value="Barcha kameralar">Barcha kameralarga</option>
+                        <option value="CAM-01 (Ofis)">CAM-01 (Ofis)</option>
+                        <option value="CAM-02 (Ombor)">CAM-02 (Ombor)</option>
+                        <option value="CAM-03 (Ishlab chiqarish)">CAM-03 (Ishlab chiqarish)</option>
+                        <option value="CAM-04 (Kirish)">CAM-04 (Kirish)</option>
+                    </select>
+                    <input type="text" id="msgInput" placeholder="Topshiriq yoki ogohlantirish...">
+                    <button class="send-btn" onclick="sendMessage()">Yuborish</button>
+                </div>
+            </div>
+
+            <!-- Hodisalar jurnali -->
+            <div class="panel-box">
+                <div class="panel-title">Hodisalar jurnali</div>
+                <div class="log-list" id="logList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PTZ (Kattalashtirish va burish) Modali -->
+    <div class="modal" id="ptzModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">CAM-01 PTZ Boshqaruv</h3>
+                <button class="close-btn" onclick="closeModal()">Yopish ✕</button>
+            </div>
+            <div class="ptz-screen">
+                <div class="ptz-view" id="ptzView">
+                    <div class="ai-box" data-label="ISHCHI ANIQLANDI" style="top: 35%; left: 40%;"></div>
+                </div>
+            </div>
+            <div class="ptz-controls">
+                <div class="d-pad">
+                    <div></div>
+                    <button onclick="movePTZ(0, 20)">▲</button>
+                    <div></div>
+                    <button onclick="movePTZ(20, 0)">◀</button>
+                    <button onclick="resetPTZ()">●</button>
+                    <button onclick="movePTZ(-20, 0)">▶</button>
+                    <div></div>
+                    <button onclick="movePTZ(0, -20)">▼</button>
+                    <div></div>
+                </div>
+                <div class="zoom-pad">
+                    <button onclick="zoomPTZ(0.2)">ZOOM +</button>
+                    <button onclick="zoomPTZ(-0.2)">ZOOM -</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

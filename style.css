@@ -1,0 +1,508 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-panel: #1e293b;
+    --bg-card: #0b1120;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --warning: #eab308;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Yuqori panel (Header) */
+header {
+    background-color: var(--bg-panel);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.logo-dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--danger);
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background-color: var(--bg-dark);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.clock {
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    background: var(--bg-dark);
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+/* Asosiy konteyner */
+.main-container {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    padding: 20px;
+    flex: 1;
+}
+
+@media (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Kameralar to'ri (Grid) */
+.camera-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 500px) {
+    .camera-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cam-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.cam-screen {
+    position: relative;
+    height: 240px;
+    background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Skanlayn effekti */
+.cam-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 3px);
+    pointer-events: none;
+}
+
+/* Animatsiyali AI kuzatuv ramkasi */
+.ai-box {
+    position: absolute;
+    border: 2px solid var(--success);
+    width: 55px;
+    height: 95px;
+    top: 40%;
+    left: 20%;
+    border-radius: 4px;
+    animation: moveWorker 8s infinite alternate ease-in-out;
+}
+
+.ai-box::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -18px;
+    left: -2px;
+    background: var(--success);
+    color: #000;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 1px 5px;
+    white-space: nowrap;
+}
+
+@keyframes moveWorker {
+    0% {
+        left: 15%;
+        top: 38%;
+    }
+
+    50% {
+        left: 50%;
+        top: 30%;
+    }
+
+    100% {
+        left: 72%;
+        top: 45%;
+    }
+}
+
+.cam-overlay-top {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 2;
+    font-size: 0.8rem;
+}
+
+.cam-title {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 3px solid var(--accent);
+}
+
+.rec-badge {
+    background: rgba(239, 68, 68, 0.25);
+    color: #fca5a5;
+    border: 1px solid var(--danger);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+}
+
+.rec-badge.active {
+    display: flex;
+}
+
+.rec-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--danger);
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+.cam-controls {
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    gap: 6px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 6px;
+}
+
+.ctrl-btn {
+    background: var(--bg-panel);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.2s;
+}
+
+.ctrl-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.ctrl-btn.recording {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.ctrl-btn.muted {
+    color: var(--danger);
+}
+
+/* O'ng panel (Sidebar) */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.panel-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.panel-title {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Ishchilar ro'yxati */
+.worker-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: var(--bg-dark);
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+}
+
+.worker-info h4 {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.worker-info p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.status-btn {
+    border: none;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+}
+
+.status-faol {
+    background: var(--success);
+}
+
+.status-tanaffusda {
+    background: var(--warning);
+}
+
+.status-kechikkan {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* Hodisalar jurnali */
+.log-list {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.log-item {
+    background: var(--bg-dark);
+    padding: 8px;
+    border-radius: 5px;
+    border-left: 3px solid var(--accent);
+}
+
+.log-time {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+}
+
+/* Xabar yuborish qismi */
+.msg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.msg-form select,
+.msg-form input {
+    background: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    outline: none;
+}
+
+.send-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.send-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* PTZ Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 750px;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.close-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ptz-screen {
+    height: 360px;
+    background: #090d16;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ptz-view {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #1e293b 0%, #090d16 80%);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.ptz-controls {
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-card);
+    flex-wrap: wrap;
+}
+
+.d-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 40px);
+    gap: 5px;
+}
+
+.d-pad button,
+.zoom-pad button {
+    height: 40px;
+    background: var(--bg-panel);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.d-pad button:hover,
+.zoom-pad button:hover {
+    background: var(--accent);
+}
+
+.zoom-pad {
+    display: flex;
+    gap: 10px;
+}
+
+.zoom-pad button {
+    padding: 0 15px;
+}
